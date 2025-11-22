@@ -25,6 +25,13 @@ app.get("/read", async(req, res) => {
     res.send(result);
 })
 
+app.delete("/remove", async(req, res) => {
+    const id = req.body.id; 
+    console.log(id)
+     const deleted = await FriendModel.findByIdAndDelete(id);
+      res.json(deleted);
+})
+
 app.put("/update", async(req, res) => {
     const {id, age} = req.body;
     await FriendModel.findByIdAndUpdate(id, {age: age}, {new: true})
